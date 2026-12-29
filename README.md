@@ -1,109 +1,75 @@
+
 # Mohammed Shafiullah N — Portfolio
 
-A modern, responsive personal portfolio website built with **React** and **Vite**.
+**A personal portfolio showcasing my skills, projects, and journey in software development.**
 
-## About
+[**View Live Portfolio →**](https://shafiullah-portfolio-teal.vercel.app/) · [GitHub](https://github.com/Shafyydev) · [LinkedIn](https://www.linkedin.com/in/shafyy/)
 
-This portfolio presents my profile, education, technical skills, and projects in a professional format. Built with a sleek dark design language adapted from the Framer DesignFast template.
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?logo=javascript&logoColor=black)
+![CSS3](https://img.shields.io/badge/CSS3-Styling-1572B6?logo=css3&logoColor=white)
 
-## Tech Stack
+---
 
-- **React 19** — Component-based UI
-- **Vite 6** — Fast build tool and dev server
-- **ESLint** — Code quality and React Hooks linting
-- **CSS** — Custom design system with CSS variables (DesignFast theme)
+## Overview
 
-## Getting Started
+I am a B.Sc. Artificial Intelligence student at St. Joseph's College of Arts and Science (Autonomous), Cuddalore, working toward becoming a Full Stack Developer.
 
-### Prerequisites
+This portfolio presents my technical skills, educational background, projects, and professional interests in one place. It reflects my ongoing journey in web development and my interest in building practical applications and computer vision tools.
 
-- [Node.js](https://nodejs.org/) (`^18.0.0 || ^20.0.0 || >=22.0.0` — required by Vite 6)
-- npm (comes with Node.js)
+## Portfolio Preview
 
-### Installation
+![Mohammed Shafiullah's Developer Portfolio](public/portfolio-preview.png)
 
-```bash
-# Clone the repository
-git clone https://github.com/Shafyydev/My-Portfolio.git
-cd My-Portfolio
+**[Explore the Live Website →](https://shafiullah-portfolio-teal.vercel.app/)**
 
-# Install dependencies
-npm install
-```
+## Features
 
-### Development
+- **Personal Introduction** — An overview of my background and career direction.
+- **About Me** — Information about my interests and development journey.
+- **Focus Areas** — Highlights the areas of technology I am interested in.
+- **Technical Skills** — Presents my development skills and tools.
+- **Projects** — Showcases selected projects and practical work.
+- **Education** — Details my academic background.
+- **Contact Section** — Provides ways to connect with me professionally.
+- **Responsive Interface** — Designed to present portfolio content across screen sizes.
+- **Dark Visual Design** — A minimal, dark-themed interface with custom styling.
 
-```bash
-npm run dev
-```
+## Technology Stack
 
-Starts the local development server at [http://localhost:5173/](http://localhost:5173/) (or with custom base if `BASE_URL` is set).
+| Technology | Purpose |
+|---|---|
+| React | Building reusable user interface components |
+| Vite | Frontend development and production build tooling |
+| JavaScript | Application logic and interactivity |
+| CSS3 | Layout, styling, and visual presentation |
+| ESLint | Code-quality checks |
+| Git and GitHub | Version control and source code hosting |
 
-### Production Build
+## Featured Projects
 
-```bash
-npm run build
-```
+Explore the Projects section of my portfolio to discover my work.
 
-Output is written to the `dist/` directory.
+You can also browse my repositories on GitHub:
 
-### Preview Production Build
+**[View My GitHub Projects →](https://github.com/Shafyydev?tab=repositories)**
 
-```bash
-npm run preview
-```
+## About Me
 
-Previews the production build locally at [http://localhost:4173/](http://localhost:4173/).
+I am focused on strengthening my programming fundamentals, improving my web development skills, and building practical projects as I progress toward becoming a Full Stack Developer.
 
-### Linting
+I believe in learning through implementation, improving through consistent practice, and developing projects that demonstrate practical technical ability.
 
-```bash
-npm run lint
-```
+## Connect With Me
 
-Runs ESLint to verify code quality and React Hook conventions.
+- **Portfolio:** [shafiullah-portfolio-teal.vercel.app](https://shafiullah-portfolio-teal.vercel.app/)
+- **GitHub:** [@Shafyydev](https://github.com/Shafyydev)
+- **LinkedIn:** [Mohammed Shafiullah](https://www.linkedin.com/in/shafyy/)
+- **Email:** [shafyy.officials25@gmail.com](mailto:shafyy.officials25@gmail.com)
 
-## Deployment
+---
 
-This project is configured for **GitHub Pages** deployment via GitHub Actions.
-
-- **Prerequisites:** GitHub Pages must be enabled in the repository settings prior to the initial deployment: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-- **Automated CI/CD:** Every push to `main` triggers `.github/workflows/deploy.yml` which validates code quality with ESLint, builds the bundle with `BASE_URL=/My-Portfolio/`, and deploys to GitHub Pages automatically.
-- **Base URL Flexibility:** `vite.config.js` defines `base: process.env.BASE_URL || './'`. This default relative path allows the site to run out of the box at any root domain, Netlify, Vercel, or local preview, while CI explicitly sets `BASE_URL=/My-Portfolio/` for GitHub Pages repository sub-paths.
-- **Live URL:** The production portfolio is live at: **https://shafiullah-portfolio-teal.vercel.app/**
-
-## Project Structure
-
-```
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-├── public/
-│   ├── attendance-preview.jpg
-│   ├── attendance-preview.webp
-│   ├── tars-preview.svg
-│   └── favicon.svg
-├── src/
-│   ├── components/
-│   │   ├── About.jsx / About.css
-│   │   ├── Contact.jsx / Contact.css
-│   │   ├── Education.jsx / Education.css
-│   │   ├── FocusAreas.jsx / FocusAreas.css
-│   │   ├── Footer.jsx / Footer.css
-│   │   ├── Hero.jsx / Hero.css
-│   │   ├── Icons.jsx
-│   │   ├── Navbar.jsx / Navbar.css
-│   │   ├── Projects.jsx / Projects.css
-│   │   └── Skills.jsx / Skills.css
-│   ├── App.jsx / App.css
-│   ├── index.css
-│   └── main.jsx
-├── eslint.config.js
-├── index.html
-├── package.json
-└── vite.config.js
-```
-
-## Copyright
-
-© 2026 Mohammed Shafiullah N. All rights reserved.
+<p align="center">
+  <sub>Designed and developed by Mohammed Shafiullah.</sub>
+</p>
