@@ -67,8 +67,9 @@ function Contact() {
           </h2>
 
           <p className="df-contact__desc">
-            Currently seeking a <strong>Software Development Internship</strong> for 2026/2027.
-            If you have an opening, feedback on my projects, or want to discuss full-stack engineering,
+            Currently seeking <strong>software development internships</strong>, <strong>remote part-time developer roles</strong>,
+            and <strong>junior full-stack positions</strong> ahead of a 2027 graduation.
+            If you have an opening, feedback on my projects, or want to discuss full-stack engineering or applied AI,
             reach out directly through any of the channels below.
           </p>
 

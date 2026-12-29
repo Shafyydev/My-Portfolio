@@ -21,7 +21,7 @@ function Footer() {
             </p>
             <div className="df-footer__status-badge">
               <span className="df-footer__status-dot" aria-hidden="true" />
-              <span>Available for Internships &amp; Roles</span>
+              <span>Open to Internships &amp; Junior Roles</span>
             </div>
           </div>
 

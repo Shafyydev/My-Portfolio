@@ -70,7 +70,7 @@ This project is configured for **GitHub Pages** deployment via GitHub Actions.
 - **Prerequisites:** GitHub Pages must be enabled in the repository settings prior to the initial deployment: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 - **Automated CI/CD:** Every push to `main` triggers `.github/workflows/deploy.yml` which validates code quality with ESLint, builds the bundle with `BASE_URL=/My-Portfolio/`, and deploys to GitHub Pages automatically.
 - **Base URL Flexibility:** `vite.config.js` defines `base: process.env.BASE_URL || './'`. This default relative path allows the site to run out of the box at any root domain, Netlify, Vercel, or local preview, while CI explicitly sets `BASE_URL=/My-Portfolio/` for GitHub Pages repository sub-paths.
-- **Live URL:** The production portfolio is live at: **https://shafyydev.github.io/My-Portfolio/**
+- **Live URL:** The production portfolio is live at: **https://shafiullah-portfolio-teal.vercel.app/**
 
 ## Project Structure
 
@@ -81,8 +81,7 @@ This project is configured for **GitHub Pages** deployment via GitHub Actions.
 ├── public/
 │   ├── attendance-preview.jpg
 │   ├── attendance-preview.webp
-│   ├── portfolio-preview.jpg
-│   ├── portfolio-preview.webp
+│   ├── tars-preview.svg
 │   └── favicon.svg
 ├── src/
 │   ├── components/

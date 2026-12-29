@@ -23,21 +23,22 @@ function About() {
         <div className="df-about__grid">
           {/* Main Narrative Card */}
           <div className="df-card df-about__narrative-card">
-            <h3 className="df-about__card-heading">Background &amp; Philosophy</h3>
+            <h3 className="df-about__card-heading">Professional Background</h3>
             <p className="df-about__text">
-              I am currently pursuing a <strong>B.Sc. in Artificial Intelligence</strong> at{' '}
-              <strong>St. Joseph&rsquo;s College of Arts and Science (Autonomous)</strong>, Cuddalore (2024&ndash;2027).
-              My academic curriculum grounds me in artificial intelligence foundations, algorithmic thinking, and computational logic.
+              I am in my <strong>final year</strong> of a <strong>B.Sc. in Artificial Intelligence</strong> at{' '}
+              <strong>St. Joseph&rsquo;s College of Arts and Science (Autonomous)</strong>, Cuddalore, expected to graduate in 2027.
+              My program builds foundations in intelligent computing, algorithms, and systems design.
             </p>
             <p className="df-about__text">
-              Beyond the classroom, I focus on full-stack web development. I believe in hands-on building:
-              from desktop attendance applications integrating <strong>OpenCV</strong> facial recognition with
-              Flask and SQLite, to responsive modern interfaces built with <strong>React.js</strong> and <strong>Node.js</strong>.
+              In practice, I focus on full-stack software development and applied AI. Projects include{' '}
+              <strong>TARS</strong>, a Python desktop assistant with LLM API integration, speech recognition,
+              speech synthesis, and experimental computer-use automation; and a facial recognition attendance
+              system built with <strong>OpenCV</strong>, Flask, and SQLite. On the web side, I develop
+              responsive interfaces with <strong>React.js</strong> and work across the stack with Node.js and Python backends.
             </p>
             <p className="df-about__text">
-              My immediate objective is to obtain a <strong>Software Development Internship</strong> where I can collaborate
-              with seasoned engineers, contribute to real production codebases, and accelerate my progression toward a full-time
-              Full Stack Developer role.
+              My goal is to contribute to real production software through an internship, remote part-time role,
+              or junior full-stack position ahead of graduating in 2027.
             </p>
 
             <div className="df-about__actions">
@@ -74,14 +75,14 @@ function About() {
                 <strong className="df-about__spec-value font-mono">2024 &mdash; 2027 (Undergraduate)</strong>
               </div>
               <div className="df-about__spec-item">
-                <span className="df-about__spec-label">Target Role</span>
-                <strong className="df-about__spec-value">Software Development Internship</strong>
+                <span className="df-about__spec-label">Seeking</span>
+                <strong className="df-about__spec-value">Internship · Remote Part-time · Junior Roles</strong>
               </div>
             </div>
 
             <div className="df-about__status-box">
               <span className="df-about__status-dot" />
-              <span>Available for Summer &amp; Ongoing Internships</span>
+              <span>Open to Internships, Remote Roles &amp; Junior Positions</span>
             </div>
           </div>
         </div>

@@ -3,10 +3,35 @@ import './Projects.css';
 
 const PROJECTS = [
   {
+    title: 'TARS — AI Desktop Assistant',
+    category: 'AI Desktop Application',
+    image: 'tars-preview.png',
+    webpImage: 'tars-preview.webp',
+    imageWidth: 1918,
+    imageHeight: 1198,
+    imageAlt: 'TARS AI Desktop Assistant — offline dashboard preview featuring a 3D holographic interface, system telemetry and voice command controls.',
+    description:
+      'A Python desktop assistant integrating large language model APIs with speech recognition and synthesis for natural voice interaction. Designed to perceive the screen via computer vision and act on the desktop through computer-use automation.',
+    features: [
+      'Integrated large language model APIs for natural language understanding and response generation',
+      'Implemented speech recognition pipeline for real-time voice command capture',
+      'Implemented speech synthesis for natural-sounding spoken output',
+      'Experimented with visual perception using computer vision for screen-aware context',
+      'Investigated real-time computer-use automation to execute desktop actions on command',
+      'Explored agent architecture patterns, response latency, and system reliability under load',
+    ],
+    technologies: ['Python', 'LLM APIs', 'Speech Recognition', 'Speech Synthesis', 'Computer Vision', 'Computer-use Automation'],
+    repoUrl: 'https://github.com/Shafyydev/TARS-AI-Desktop-Assistant',
+    isPrivate: true,
+  },
+  {
     title: 'Facial Recognition Attendance System',
     category: 'Desktop Computer Vision Application',
-    image: 'attendance-preview.jpg',
+    image: 'attendance-preview.png',
     webpImage: 'attendance-preview.webp',
+    imageWidth: 1893,
+    imageHeight: 1159,
+    imageAlt: 'Facial Recognition Attendance System — dashboard featuring attendance statistics, camera preview and attendance records.',
     description:
       'A desktop attendance application combining computer vision face detection with an embedded web dashboard. It registers students via live webcam capture, matches enrolled facial features in real-time, and logs verified attendance records in a local SQLite database.',
     features: [
@@ -19,22 +44,7 @@ const PROJECTS = [
     ],
     technologies: ['Python', 'Flask', 'OpenCV', 'SQLite', 'pywebview'],
     repoUrl: 'https://github.com/Shafyydev/face-recognition-attendance-system',
-  },
-  {
-    title: 'Personal Developer Portfolio Website',
-    category: 'Web Application & Design System',
-    image: 'portfolio-preview.jpg',
-    webpImage: 'portfolio-preview.webp',
-    description:
-      'A modern developer portfolio website engineered to showcase technical capabilities, academic background, and projects. Rebuilt using the sleek Framer DesignFast design language.',
-    features: [
-      'Sleek dark design language adapted from the Framer DesignFast template',
-      'Fully responsive layouts engineered for desktop, tablet, and mobile',
-      'Accessible mobile navigation drawer with focus trapping and keyboard support',
-      'Zero bloated third-party UI component libraries — clean, modular CSS',
-    ],
-    technologies: ['React.js', 'JavaScript', 'CSS3', 'Vite', 'Git', 'GitHub'],
-    repoUrl: 'https://github.com/Shafyydev/My-Portfolio',
+    isPrivate: true,
   },
 ];
 
@@ -49,11 +59,11 @@ function Projects() {
             <span>Case Studies</span>
           </div>
           <h2 className="section-title">
-            Featured engineered projects.
+            Featured Projects
           </h2>
           <p className="section-subtitle">
             Software systems built from scratch to solve concrete challenges and explore
-            full-stack development and computer vision.
+            full-stack development, applied AI, and computer vision.
           </p>
         </div>
 
@@ -70,11 +80,11 @@ function Projects() {
                   />
                   <img
                     src={`${import.meta.env.BASE_URL}${project.image}`}
-                    alt={`${project.title} interface preview`}
+                    alt={project.imageAlt}
                     className="df-project-card__img"
                     loading="lazy"
-                    width="1376"
-                    height="768"
+                    width={project.imageWidth}
+                    height={project.imageHeight}
                   />
                 </picture>
               </div>
@@ -91,7 +101,7 @@ function Projects() {
                   <ul className="df-project-card__features-list">
                     {project.features.map((feat) => (
                       <li key={feat} className="df-project-card__feature-item">
-                        <span className="df-project-card__bullet">{'\u2713'}</span>
+                        <span className="df-project-card__bullet" aria-hidden="true">{'\u2022'}</span>
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -108,18 +118,35 @@ function Projects() {
                     ))}
                   </div>
 
-                  {project.repoUrl && (
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-pill-white df-project-card__btn"
-                      aria-label={`View ${project.title} repository on GitHub`}
-                    >
-                      <IconGitHub size={18} />
-                      <span>View Repository</span>
-                      <IconExternalLink size={14} />
-                    </a>
+                  {project.isPrivate ? (
+                    <div className="df-project-card__private-row">
+                      <span className="df-project-card__private-label">
+                        <IconGitHub size={15} />
+                        <span>Private Repository</span>
+                      </span>
+                      <a
+                        href={`mailto:shafyy.officials25@gmail.com?subject=Repository Access Request: ${encodeURIComponent(project.title)}`}
+                        className="btn-pill-white df-project-card__btn"
+                        aria-label={`Request access to ${project.title} repository`}
+                      >
+                        <span>Request Access</span>
+                        <IconExternalLink size={14} />
+                      </a>
+                    </div>
+                  ) : (
+                    project.repoUrl && (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-pill-white df-project-card__btn"
+                        aria-label={`View ${project.title} repository on GitHub`}
+                      >
+                        <IconGitHub size={18} />
+                        <span>View Repository</span>
+                        <IconExternalLink size={14} />
+                      </a>
+                    )
                   )}
                 </div>
               </div>

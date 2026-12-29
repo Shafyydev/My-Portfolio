@@ -21,9 +21,8 @@ function Hero() {
           </h1>
 
           <p className="df-hero__desc">
-            Currently pursuing a B.Sc. in Artificial Intelligence at St. Joseph&rsquo;s College of Arts and Science
-            (Autonomous), Cuddalore. Passionate about building functional web applications, computer vision tools,
-            and continuing to grow into a Full Stack Developer.
+            Final-year B.Sc. Artificial Intelligence student with hands-on experience building web applications,
+            computer vision systems, and AI desktop assistants. Seeking opportunities in full-stack development.
           </p>
 
           <div className="df-hero__actions">

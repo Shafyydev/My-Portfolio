@@ -70,9 +70,16 @@
   border-color: rgba(255, 255, 255, 0.18);
 }
 
+.df-skills__card:last-child {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 960px) {
   .df-skills__grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .df-skills__card:last-child {
+    grid-column: 1 / -1;
   }
 }
 

@@ -12,7 +12,7 @@ function Education() {
             <span>Academic Background</span>
           </div>
           <h2 className="section-title">
-            Education &amp; foundational studies.
+            Education
           </h2>
           <p className="section-subtitle">
             Formal undergraduate coursework in computer science and artificial intelligence,
@@ -29,7 +29,7 @@ function Education() {
             </div>
             <div className="df-education__status">
               <span className="df-education__status-dot" />
-              <span>Currently Pursuing &middot; Active Student</span>
+              <span>Final Year &middot; Expected Graduation 2027</span>
             </div>
           </div>
 

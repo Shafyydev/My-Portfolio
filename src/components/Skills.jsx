@@ -19,7 +19,7 @@ const SKILL_GROUPS = [
   {
     category: 'Database Systems',
     desc: 'Relational data modeling, table schemas, and structured query operations.',
-    skills: ['MySQL', 'PostgreSQL', 'SQLite'],
+    skills: ['SQL', 'MySQL', 'PostgreSQL', 'SQLite'],
   },
   {
     category: 'Development Tooling',
@@ -30,6 +30,11 @@ const SKILL_GROUPS = [
     category: 'Deployment & DevOps',
     desc: 'Automated CI/CD pipelines, containerized environments, and Linux system management.',
     skills: ['CI/CD', 'Docker', 'Linux'],
+  },
+  {
+    category: 'Applied AI',
+    desc: 'Practical AI integration across voice, vision, and agent-driven automation in software projects.',
+    skills: ['LLM API Integration', 'OpenCV', 'Speech Recognition', 'Speech Synthesis', 'AI Agent Development'],
   },
 ];
 
@@ -44,7 +49,7 @@ function Skills() {
             <span>Technical Capabilities</span>
           </div>
           <h2 className="section-title">
-            Technologies &amp; core competencies.
+            Technical Skills
           </h2>
           <p className="section-subtitle">
             Tools, libraries, and languages I actively use to engineer software projects

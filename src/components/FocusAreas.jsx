@@ -57,39 +57,39 @@ function FocusAreas() {
             {/* Activity list widget */}
             <div className="df-focus__activity-list" aria-hidden="true">
               <div className="df-focus__activity-item">
+                <div className="df-focus__activity-icon">AI</div>
+                <div className="df-focus__activity-info">
+                  <strong>TARS AI Desktop Assistant</strong>
+                  <span>Python &middot; LLM APIs &middot; Speech &middot; Vision</span>
+                </div>
+              </div>
+              <div className="df-focus__activity-item">
                 <div className="df-focus__activity-icon">PY</div>
                 <div className="df-focus__activity-info">
                   <strong>Facial Attendance System</strong>
                   <span>Python &middot; Flask &middot; OpenCV &middot; SQLite</span>
                 </div>
               </div>
-              <div className="df-focus__activity-item">
-                <div className="df-focus__activity-icon">RE</div>
-                <div className="df-focus__activity-info">
-                  <strong>Developer Portfolio</strong>
-                  <span>React.js &middot; JavaScript &middot; CSS3</span>
-                </div>
-              </div>
             </div>
           </div>
 
-          {/* Card 3: Internship Collaboration */}
+          {/* Card 3: Career Readiness */}
           <div className="df-card df-focus__bento-card">
             <div className="df-focus__card-content">
               <span className="df-focus__card-tag">Career Goal</span>
-              <h3 className="df-focus__card-title">Internship Ready</h3>
+              <h3 className="df-focus__card-title">Opportunities for 2027</h3>
               <p className="df-focus__card-desc">
-                Seeking a software development internship to gain real production experience and contribute immediately.
+                Seeking internships, remote part-time roles, and junior developer positions ahead of a 2027 graduation.
               </p>
             </div>
             {/* Chat bubble collaboration widget */}
             <div className="df-focus__chat-widget" aria-hidden="true">
               <div className="df-focus__chat-msg df-focus__chat-msg--left">
                 <span className="df-focus__chat-avatar">HR</span>
-                <p className="df-focus__chat-text">Seeking developer interns for software development?</p>
+                <p className="df-focus__chat-text">Looking for a junior full-stack developer?</p>
               </div>
               <div className="df-focus__chat-msg df-focus__chat-msg--right">
-                <p className="df-focus__chat-text">Yes, excited to collaborate and build together!</p>
+                <p className="df-focus__chat-text">Yes, excited to contribute and grow with your team!</p>
                 <span className="df-focus__chat-avatar df-focus__chat-avatar--user">SN</span>
               </div>
             </div>
