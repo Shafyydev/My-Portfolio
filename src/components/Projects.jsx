@@ -1,4 +1,7 @@
+import { useState } from 'react';
 import { IconGitHub, IconExternalLink } from './Icons.jsx';
+import Lightbox from './Lightbox.jsx';
+import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import './Projects.css';
 
 const PROJECTS = [
@@ -49,11 +52,22 @@ const PROJECTS = [
 ];
 
 function Projects() {
+  const [lightbox, setLightbox] = useState(null);
+  const [sectionRef, vis] = useScrollReveal();
+
   return (
     <section id="projects" className="section df-projects" aria-label="Featured Projects">
-      <div className="container">
+      {lightbox && (
+        <Lightbox
+          src={lightbox.src}
+          webpSrc={lightbox.webpSrc}
+          alt={lightbox.alt}
+          onClose={() => setLightbox(null)}
+        />
+      )}
+      <div ref={sectionRef} className="container">
         {/* Section Header */}
-        <div className="df-projects__header">
+        <div className={`df-projects__header reveal${vis ? ' reveal--visible' : ''}`}>
           <div className="section-badge">
             <span className="section-badge__dot" />
             <span>Case Studies</span>
@@ -69,24 +83,45 @@ function Projects() {
 
         {/* Project Cards List */}
         <div className="df-projects__list">
-          {PROJECTS.map((project) => (
-            <article className="df-card df-project-card" key={project.title}>
+          {PROJECTS.map((project, i) => (
+            <article
+              className={`df-card df-project-card reveal${vis ? ` reveal--visible reveal--d${i + 1}` : ''}`}
+              key={project.title}
+            >
               {/* Media Preview */}
               <div className="df-project-card__media">
-                <picture>
-                  <source
-                    srcSet={`${import.meta.env.BASE_URL}${project.webpImage}`}
-                    type="image/webp"
-                  />
-                  <img
-                    src={`${import.meta.env.BASE_URL}${project.image}`}
-                    alt={project.imageAlt}
-                    className="df-project-card__img"
-                    loading="lazy"
-                    width={project.imageWidth}
-                    height={project.imageHeight}
-                  />
-                </picture>
+                <button
+                  type="button"
+                  className="df-project-card__media-btn"
+                  aria-label={`View ${project.title} screenshot`}
+                  onClick={() =>
+                    setLightbox({
+                      src: `${import.meta.env.BASE_URL}${project.image}`,
+                      webpSrc: `${import.meta.env.BASE_URL}${project.webpImage}`,
+                      alt: project.imageAlt,
+                    })
+                  }
+                >
+                  <picture>
+                    <source
+                      srcSet={`${import.meta.env.BASE_URL}${project.webpImage}`}
+                      type="image/webp"
+                    />
+                    <img
+                      src={`${import.meta.env.BASE_URL}${project.image}`}
+                      alt={project.imageAlt}
+                      className="df-project-card__img"
+                      loading="lazy"
+                      width={project.imageWidth}
+                      height={project.imageHeight}
+                    />
+                  </picture>
+                  <span className="df-project-card__zoom-hint" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/>
+                    </svg>
+                  </span>
+                </button>
               </div>
 
               {/* Content */}

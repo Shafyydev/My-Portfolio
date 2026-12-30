@@ -9,6 +9,19 @@
   will-change: transform;
 }
 
+.df-nav__progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.5);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.1s linear;
+  z-index: 101;
+}
+
 .df-nav-container {
   display: flex;
   justify-content: center;
@@ -76,8 +89,32 @@
   transition: color 0.2s ease;
 }
 
-.df-nav__link:hover {
+.df-nav__link:hover,
+.df-nav__link--active {
   color: #ffffff;
+}
+
+.df-nav__link--active {
+  position: relative;
+}
+
+.df-nav__link--active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%) scale(1);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.75;
+  animation: nav-dot-appear 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes nav-dot-appear {
+  from { transform: translateX(-50%) scale(0); opacity: 0; }
+  to { transform: translateX(-50%) scale(1); opacity: 0.75; }
 }
 
 /* CTA */

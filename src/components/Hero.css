@@ -31,10 +31,11 @@
   width: 220%;
   max-width: 2800px;
   height: 160%;
-  transform: perspective(650px) rotateX(68deg) translateY(-30px) translateZ(0);
+  transform: perspective(650px) rotateX(calc(68deg + var(--parallax-ry, 0deg))) translateY(-30px) translateZ(0);
+  transition: transform 1.3s cubic-bezier(0.16, 1, 0.3, 1);
   transform-origin: top center;
   will-change: transform;
-  background-image: 
+  background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 50px 50px;
@@ -46,7 +47,8 @@
   position: absolute;
   top: 42%;
   left: 50%;
-  transform: translate3d(-50%, -50%, 0);
+  transform: translate3d(calc(-50% + var(--parallax-x, 0px)), calc(-50% + var(--parallax-y, 0px)), 0);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
   width: 820px;
   height: 480px;
@@ -60,7 +62,12 @@
   position: absolute;
   top: 25%;
   left: 50%;
-  transform: translate3d(-50%, -50%, 0);
+  transform: translate3d(
+    calc(-50% + var(--parallax-x, 0px) * 0.55),
+    calc(-50% + var(--parallax-y, 0px) * 0.55),
+    0
+  );
+  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform;
   width: 550px;
   height: 280px;
@@ -68,6 +75,50 @@
   filter: blur(45px);
   pointer-events: none;
   z-index: 0;
+}
+
+/* Hero entrance animation */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll indicator needs its own keyframe to preserve translateX(-50%) positioning */
+@keyframes hero-rise-centered {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.df-hero__title {
+  animation: hero-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.08s;
+}
+
+.df-hero__desc {
+  animation: hero-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.22s;
+}
+
+.df-hero__actions {
+  animation: hero-rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.36s;
+}
+
+.df-hero__scroll-indicator {
+  animation: hero-rise-centered 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: 0.55s;
 }
 
 /* Container & Header */
@@ -159,6 +210,21 @@
   }
   50% {
     transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-hero__title,
+  .df-hero__desc,
+  .df-hero__actions,
+  .df-hero__scroll-indicator {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  /* Restore scroll indicator centering */
+  .df-hero__scroll-indicator {
+    transform: translateX(-50%);
   }
 }
 

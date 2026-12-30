@@ -1,8 +1,34 @@
+import { useEffect, useRef } from 'react';
 import './Hero.css';
 
 function Hero() {
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(hover: none)').matches) return;
+    const section = sectionRef.current;
+    if (!section) return;
+    let rafId;
+    const onMove = (e) => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(() => {
+        const rect = section.getBoundingClientRect();
+        const cx = (e.clientX - rect.left) / rect.width - 0.5;
+        const cy = (e.clientY - rect.top) / rect.height - 0.5;
+        section.style.setProperty('--parallax-x', `${cx * 22}px`);
+        section.style.setProperty('--parallax-y', `${cy * 12}px`);
+        section.style.setProperty('--parallax-ry', `${cy * 1.5}deg`);
+      });
+    };
+    section.addEventListener('mousemove', onMove, { passive: true });
+    return () => {
+      section.removeEventListener('mousemove', onMove);
+      cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
-    <section id="home" className="df-hero" aria-label="Introduction">
+    <section ref={sectionRef} id="home" className="df-hero" aria-label="Introduction">
       {/* 3D Perspective Grid Background (DesignFast signature style) */}
       <div className="df-hero__grid-wrapper" aria-hidden="true">
         <div className="df-hero__glow-primary" />
@@ -27,7 +53,7 @@ function Hero() {
 
           <div className="df-hero__actions">
             <a href="#projects" className="btn-pill-white">
-              Explore Projects &rarr;
+              Explore Projects <span className="btn-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </div>

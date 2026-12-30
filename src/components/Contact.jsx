@@ -1,11 +1,13 @@
 import { useState, useRef, useEffect } from 'react';
 import { IconMail, IconGitHub, IconLinkedIn, IconCheck, IconExternalLink } from './Icons.jsx';
+import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import './Contact.css';
 
 function Contact() {
   const [copyState, setCopyState] = useState('idle'); // 'idle' | 'copied' | 'failed'
   const email = 'shafyy.officials25@gmail.com';
   const timerRef = useRef(null);
+  const [sectionRef, vis] = useScrollReveal();
 
   useEffect(() => {
     return () => {
@@ -49,9 +51,9 @@ function Contact() {
 
   return (
     <section id="contact" className="section df-contact" aria-label="Contact Information">
-      <div className="container">
+      <div ref={sectionRef} className="container">
         {/* Section Badge at the top */}
-        <div className="df-contact__header">
+        <div className={`df-contact__header reveal${vis ? ' reveal--visible' : ''}`}>
           <div className="section-badge">
             <span className="section-badge__dot" />
             <span>Get in Touch</span>

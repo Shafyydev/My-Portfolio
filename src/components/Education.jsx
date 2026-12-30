@@ -1,12 +1,15 @@
 import { IconCalendar, IconMapPin } from './Icons.jsx';
+import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import './Education.css';
 
 function Education() {
+  const [sectionRef, vis] = useScrollReveal();
+
   return (
     <section id="education" className="section df-education" aria-label="Academic Background">
-      <div className="container">
+      <div ref={sectionRef} className="container">
         {/* Section Header */}
-        <div className="df-education__header">
+        <div className={`df-education__header reveal${vis ? ' reveal--visible' : ''}`}>
           <div className="section-badge">
             <span className="section-badge__dot" />
             <span>Academic Background</span>
@@ -21,7 +24,7 @@ function Education() {
         </div>
 
         {/* Education Card */}
-        <div className="df-card df-education__card">
+        <div className={`df-card df-education__card reveal${vis ? ' reveal--visible reveal--d1' : ''}`}>
           <div className="df-education__top">
             <div className="df-education__period-pill">
               <IconCalendar size={14} />

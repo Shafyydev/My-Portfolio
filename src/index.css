@@ -194,7 +194,7 @@ ul, ol {
 
 .btn-pill-white:hover {
   background: #e6e6e6;
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .btn-pill-dark {
@@ -217,7 +217,7 @@ ul, ol {
 .btn-pill-dark:hover {
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.25);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 /* ===========================
@@ -228,13 +228,14 @@ ul, ol {
   border: 1px solid var(--card-border);
   border-radius: var(--radius-card);
   padding: clamp(1.75rem, 3vw, 2.5rem);
-  transition: border-color 0.3s ease;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   overflow: hidden;
 }
 
 .df-card:hover {
   border-color: var(--card-border-hover);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
 }
 
 /* Scrollbar */
@@ -280,6 +281,69 @@ ul, ol {
 }
 
 /* ===========================
+   Scroll Reveal Animations
+   =========================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal--d1 { transition-delay: 70ms; }
+.reveal--d2 { transition-delay: 140ms; }
+.reveal--d3 { transition-delay: 210ms; }
+.reveal--d4 { transition-delay: 280ms; }
+.reveal--d5 { transition-delay: 350ms; }
+.reveal--d6 { transition-delay: 420ms; }
+
+/* Card cursor illumination */
+.df-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(255, 255, 255, 0.055),
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 0;
+}
+
+.df-card:hover::after {
+  opacity: 1;
+}
+
+
+/* Button micro-interactions */
+.btn-pill-white:active,
+.btn-pill-dark:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.1s;
+}
+
+/* Arrow nudge for buttons containing → */
+.btn-pill-white .btn-arrow,
+.btn-pill-dark .btn-arrow {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-pill-white:hover .btn-arrow,
+.btn-pill-dark:hover .btn-arrow {
+  transform: translateX(3px);
+}
+
+/* ===========================
    Reduced Motion
    =========================== */
 @media (prefers-reduced-motion: reduce) {
@@ -292,5 +356,11 @@ ul, ol {
 
   html {
     scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

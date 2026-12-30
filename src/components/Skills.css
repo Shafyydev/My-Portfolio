@@ -70,6 +70,12 @@
   border-color: rgba(255, 255, 255, 0.18);
 }
 
+.df-skills__tag:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.28);
+  transform: translateY(-1px);
+}
+
 .df-skills__card:last-child {
   grid-column: 1 / -1;
 }

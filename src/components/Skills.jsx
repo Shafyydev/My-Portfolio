@@ -1,3 +1,4 @@
+import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import './Skills.css';
 
 const SKILL_GROUPS = [
@@ -39,11 +40,13 @@ const SKILL_GROUPS = [
 ];
 
 function Skills() {
+  const [sectionRef, vis] = useScrollReveal();
+
   return (
     <section id="skills" className="section df-skills" aria-label="Technical Skills">
-      <div className="container">
+      <div ref={sectionRef} className="container">
         {/* Section Header */}
-        <div className="df-skills__header">
+        <div className={`df-skills__header reveal${vis ? ' reveal--visible' : ''}`}>
           <div className="section-badge">
             <span className="section-badge__dot" />
             <span>Technical Capabilities</span>
@@ -59,8 +62,11 @@ function Skills() {
 
         {/* Bento Grid */}
         <div className="df-skills__grid">
-          {SKILL_GROUPS.map((group) => (
-            <div className="df-card df-skills__card" key={group.category}>
+          {SKILL_GROUPS.map((group, i) => (
+            <div
+              className={`df-card df-skills__card reveal${vis ? ` reveal--visible reveal--d${Math.min(i + 1, 6)}` : ''}`}
+              key={group.category}
+            >
               <div className="df-skills__card-top">
                 <span className="df-skills__dot" aria-hidden="true" />
                 <h3 className="df-skills__category">{group.category}</h3>

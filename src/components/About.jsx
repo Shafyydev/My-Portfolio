@@ -1,11 +1,14 @@
+import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import './About.css';
 
 function About() {
+  const [sectionRef, vis] = useScrollReveal();
+
   return (
     <section id="about" className="section df-about" aria-label="About Me">
-      <div className="container">
+      <div ref={sectionRef} className="container">
         {/* Section Header */}
-        <div className="df-about__header">
+        <div className={`df-about__header reveal${vis ? ' reveal--visible' : ''}`}>
           <div className="section-badge">
             <span className="section-badge__dot" />
             <span>About Me</span>
@@ -22,7 +25,7 @@ function About() {
         {/* Bento Grid */}
         <div className="df-about__grid">
           {/* Main Narrative Card */}
-          <div className="df-card df-about__narrative-card">
+          <div className={`df-card df-about__narrative-card reveal${vis ? ' reveal--visible reveal--d1' : ''}`}>
             <h3 className="df-about__card-heading">Professional Background</h3>
             <p className="df-about__text">
               I am in my <strong>final year</strong> of a <strong>B.Sc. in Artificial Intelligence</strong> at{' '}
@@ -43,7 +46,7 @@ function About() {
 
             <div className="df-about__actions">
               <a href="#skills" className="btn-pill-white">
-                View Technical Skills &rarr;
+                View Technical Skills <span className="btn-arrow" aria-hidden="true">→</span>
               </a>
               <a href="#projects" className="btn-pill-dark">
                 Explore Projects
@@ -52,7 +55,7 @@ function About() {
           </div>
 
           {/* Profile Specs Card */}
-          <div className="df-card df-about__specs-card">
+          <div className={`df-card df-about__specs-card reveal${vis ? ' reveal--visible reveal--d2' : ''}`}>
             <h3 className="df-about__card-heading">Profile Specifications</h3>
             
             <div className="df-about__specs-list">

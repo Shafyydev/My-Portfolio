@@ -11,12 +11,33 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
+const SECTION_IDS = ['contact', 'education', 'projects', 'skills', 'about', 'focus', 'home'];
+
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('');
+  const [scrollProgress, setScrollProgress] = useState(0);
   const toggleRef = useRef(null);
   const drawerRef = useRef(null);
   const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+            break;
+          }
+        }
+      },
+      { rootMargin: '-20% 0px -70% 0px', threshold: 0 }
+    );
+    sections.forEach((s) => sectionObserver.observe(s));
+    return () => sectionObserver.disconnect();
+  }, []);
 
   useEffect(() => {
     let ticking = false;
@@ -29,7 +50,13 @@ function Navbar() {
         ticking = true;
       }
     };
+    const updateProgress = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(scrollable > 0 ? Math.min(window.scrollY / scrollable, 1) : 0);
+    };
+    updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('scroll', updateProgress, { passive: true });
 
     // Smooth scroll for anchor clicks without forcing global scroll-behavior: smooth
     const onAnchorClick = (e) => {
@@ -50,6 +77,7 @@ function Navbar() {
 
     return () => {
       window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('scroll', updateProgress);
       document.removeEventListener('click', onAnchorClick);
     };
   }, []);
@@ -107,21 +135,38 @@ function Navbar() {
 
   return (
     <header className={`df-nav-wrapper ${scrolled ? 'df-nav-wrapper--scrolled' : ''}`}>
+      <div
+        className="df-nav__progress"
+        aria-hidden="true"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
       <div className="container df-nav-container">
         <nav className="df-nav" aria-label="Main Navigation">
           {/* Logo / Name */}
           <a href="#home" className="df-nav__logo" aria-label="Portfolio Home">
-            <span className="df-nav__logo-icon">S</span>
+            <span className="df-nav__logo-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+            </span>
             <span className="df-nav__logo-text">Portfolio</span>
           </a>
 
           {/* Desktop Navigation Links */}
           <div className="df-nav__links">
-            {NAV_LINKS.map(({ label, href }) => (
-              <a key={href} href={href} className="df-nav__link">
-                {label}
-              </a>
-            ))}
+            {NAV_LINKS.map(({ label, href }) => {
+              const id = href.slice(1);
+              return (
+                <a
+                  key={href}
+                  href={href}
+                  className={`df-nav__link${activeSection === id ? ' df-nav__link--active' : ''}`}
+                >
+                  {label}
+                </a>
+              );
+            })}
           </div>
 
           {/* CTA Button */}

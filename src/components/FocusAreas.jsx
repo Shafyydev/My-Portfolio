@@ -1,10 +1,13 @@
+import { useScrollReveal } from '../hooks/useScrollReveal.js';
 import './FocusAreas.css';
 
 function FocusAreas() {
+  const [sectionRef, vis] = useScrollReveal();
+
   return (
     <section id="focus" className="section df-focus" aria-label="Core Engineering Highlights">
-      <div className="container">
-        <div className="df-focus__header">
+      <div ref={sectionRef} className="container">
+        <div className={`df-focus__header reveal${vis ? ' reveal--visible' : ''}`}>
           <div className="section-badge">
             <span className="section-badge__dot" />
             <span>Core Competencies</span>
@@ -18,7 +21,7 @@ function FocusAreas() {
         {/* 3 Bento Feature Cards */}
         <div className="df-focus__bento">
           {/* Card 1: Computer Vision & AI */}
-          <div className="df-card df-focus__bento-card">
+          <div className={`df-card df-focus__bento-card reveal${vis ? ' reveal--visible reveal--d1' : ''}`}>
             <div className="df-focus__card-content">
               <span className="df-focus__card-tag">Computer Vision</span>
               <h3 className="df-focus__card-title">OpenCV &amp; Facial Recognition</h3>
@@ -46,7 +49,7 @@ function FocusAreas() {
           </div>
 
           {/* Card 2: Full Stack Architecture */}
-          <div className="df-card df-focus__bento-card">
+          <div className={`df-card df-focus__bento-card reveal${vis ? ' reveal--visible reveal--d2' : ''}`}>
             <div className="df-focus__card-content">
               <span className="df-focus__card-tag">Full Stack Development</span>
               <h3 className="df-focus__card-title">Modern Web Engineering</h3>
@@ -74,7 +77,7 @@ function FocusAreas() {
           </div>
 
           {/* Card 3: Career Readiness */}
-          <div className="df-card df-focus__bento-card">
+          <div className={`df-card df-focus__bento-card reveal${vis ? ' reveal--visible reveal--d3' : ''}`}>
             <div className="df-focus__card-content">
               <span className="df-focus__card-tag">Career Goal</span>
               <h3 className="df-focus__card-title">Opportunities for 2027</h3>
@@ -90,7 +93,12 @@ function FocusAreas() {
               </div>
               <div className="df-focus__chat-msg df-focus__chat-msg--right">
                 <p className="df-focus__chat-text">Yes, excited to contribute and grow with your team!</p>
-                <span className="df-focus__chat-avatar df-focus__chat-avatar--user">SN</span>
+                <span className="df-focus__chat-avatar df-focus__chat-avatar--user" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M6 20v-2a6 6 0 0112 0v2"/>
+                  </svg>
+                </span>
               </div>
             </div>
           </div>
