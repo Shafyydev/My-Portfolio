@@ -14,7 +14,7 @@ function Hero() {
         {/* Top Centered Header */}
         <div className="df-hero__header">
           <h1 className="df-hero__title">
-            Mohammed Shafiullah&nbsp;N
+            Mohammed Shafiullah
             <span className="df-hero__role">
               Full Stack Developer
             </span>

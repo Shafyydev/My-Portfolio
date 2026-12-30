@@ -1,5 +1,5 @@
 
-# Mohammed Shafiullah N — Portfolio
+# Mohammed Shafiullah — Portfolio
 
 **A personal portfolio showcasing my skills, projects, and journey in software development.**
 

@@ -3,8 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Personal developer portfolio website for Mohammed Shafiullah N — Full Stack Developer & B.Sc. AI student.",
-  "author": "Mohammed Shafiullah N",
+  "description": "Personal developer portfolio website for Mohammed Shafiullah — Full Stack Developer & B.Sc. AI student.",
+  "author": "Mohammed Shafiullah",
   "homepage": "https://shafyydev.github.io/My-Portfolio/",
   "repository": {
     "type": "git",

@@ -14,7 +14,7 @@ function Footer() {
           {/* Brand Column */}
           <div className="df-footer__col df-footer__col--brand">
             <a href="#home" className="df-footer__brand-title" aria-label="Shafiullah Home">
-              MOHAMMED SHAFIULLAH N
+              MOHAMMED SHAFIULLAH
             </a>
             <p className="df-footer__brand-tagline">
               Engineering modern web systems, responsive user interfaces, and practical AI applications.
@@ -105,7 +105,7 @@ function Footer() {
         {/* Bottom Bar */}
         <div className="df-footer__bottom">
           <p className="df-footer__copyright">
-            &copy; {currentYear} Mohammed Shafiullah N. All rights reserved.
+            &copy; {currentYear} Mohammed Shafiullah. All rights reserved.
           </p>
         </div>
       </div>
