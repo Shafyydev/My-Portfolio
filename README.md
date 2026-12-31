@@ -1,7 +1,7 @@
 
 # Mohammed Shafiullah — Portfolio
 
-**A personal portfolio showcasing my skills, projects, and journey in software development.**
+**A personal portfolio showcasing my skills, projects, and journey in software development..**
 
 [**View Live Portfolio →**](https://shafiullah-portfolio-teal.vercel.app/) · [GitHub](https://github.com/Shafyydev) · [LinkedIn](https://www.linkedin.com/in/shafyy/)
 
